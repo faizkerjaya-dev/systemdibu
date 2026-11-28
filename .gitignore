@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env*.local
+.env
+*.log
+playwright-report/
+test-results/
+supabase/.temp/
+supabase/.branches/
