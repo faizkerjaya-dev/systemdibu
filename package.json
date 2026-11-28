@@ -1,0 +1,41 @@
+{
+  "name": "erp-bersepadu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistem ERP Bersepadu — Fasa 1 (asas sistem)",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint",
+    "test": "npm run test:unit && npm run test:db",
+    "test:unit": "node --test --experimental-strip-types --no-warnings tests/unit/*.test.ts",
+    "test:db": "bash scripts/test-db.sh",
+    "test:e2e": "playwright test",
+    "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts",
+    "setup:company": "node --experimental-strip-types scripts/setup-company.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.47.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^15.1.0",
+    "supabase": "^2.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}

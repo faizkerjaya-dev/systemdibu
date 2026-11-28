@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14213d;
+  --color-quiet: #5f6b7a;
+  --color-line: #dde2e9;
+  --color-canvas: #f4f6f9;
+  --color-accent: #1f5fad;
+  --color-accent-dark: #163f73;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+}
+
+html, body { background: var(--color-canvas); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Komponen asas (kelas utiliti dikumpul supaya markup kekal ringkas) */
+@layer components {
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-sm font-semibold text-ink hover:bg-canvas disabled:opacity-50; }
+  .btn-primary { @apply border-accent bg-accent text-white hover:bg-accent-dark; }
+  .btn-danger { @apply border-red-700 bg-red-700 text-white hover:bg-red-800; }
+  .card { @apply rounded-xl border border-line bg-white p-5; }
+  .field-label { @apply mb-1 block text-sm font-semibold; }
+  .input { @apply min-h-10 w-full rounded-lg border border-line bg-white px-3 text-sm outline-none focus:border-accent; }
+  .input-error { @apply border-red-600; }
+  .th { @apply whitespace-nowrap border-b border-line px-3 py-2 text-left text-xs font-semibold text-quiet; }
+  .td { @apply whitespace-nowrap border-b border-[#edf0f4] px-3 py-2.5 text-sm; }
+}
